@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercado Artesanal Local — Marketplace</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">MA</span>
+        <div>
+          <strong>Mercado Artesanal</strong>
+          <small>Hecho a mano · Comercio Local</small>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-btn active" data-view="catalog">Catálogo</button>
+        <button class="nav-btn hidden" data-view="orders" id="tabOrders">Mis Pedidos</button>
+        <button class="nav-btn hidden" data-view="vendor" id="tabVendor">Panel Vendedor</button>
+        <button class="nav-btn hidden" data-view="admin" id="tabAdmin">Administración</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-outline" id="btnCart">
+          Carrito (<span id="cartCount">0</span>)
+        </button>
+        <div id="authArea">
+          <button class="btn btn-primary" id="btnOpenAuth">Iniciar Sesión</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Vista: Catálogo Público -->
+    <section id="view-catalog" class="view active">
+      <div class="hero-banner">
+        <div>
+          <h1>Piezas únicas creadas por artesanos locales</h1>
+          <p>Descubre alfarería, textiles, madera tallada, joyería y cestería directamente de talleres independientes.</p>
+        </div>
+        <div class="api-pill">
+          <span>API:</span>
+          <input type="text" id="apiBaseInput" value="http://localhost:5161" aria-label="URL base de la API" />
+          <button class="btn btn-sm btn-outline" id="btnSaveApi">Conectar</button>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <input type="search" id="searchInput" placeholder="Buscar artesanía por nombre o descripción..." />
+        <select id="categoryFilter">
+          <option value="">Todas las categorías</option>
+        </select>
+        <button class="btn btn-primary" id="btnSearch">Buscar</button>
+      </div>
+
+      <div id="catalogGrid" class="products-grid"></div>
+    </section>
+
+    <!-- Vista: Mis Pedidos (Cliente) -->
+    <section id="view-orders" class="view">
+      <div class="section-head">
+        <h2>Mis Pedidos</h2>
+        <button class="btn btn-outline btn-sm" id="btnRefreshOrders">Actualizar</button>
+      </div>
+      <div id="ordersList" class="stack-list"></div>
+    </section>
+
+    <!-- Vista: Panel Vendedor -->
+    <section id="view-vendor" class="view">
+      <div class="section-head">
+        <h2>Panel de Vendedor</h2>
+        <button class="btn btn-primary" id="btnNewProduct">+ Nuevo Producto</button>
+      </div>
+
+      <div class="stats-grid" id="vendorStats"></div>
+
+      <div class="card panel-card">
+        <h3>Productos más vendidos</h3>
+        <div id="vendorTopProducts"></div>
+      </div>
+
+      <div class="card panel-card">
+        <h3>Mi Catálogo Activo</h3>
+        <div id="vendorProductsList"></div>
+      </div>
+    </section>
+
+    <!-- Vista: Panel Administrador -->
+    <section id="view-admin" class="view">
+      <div class="section-head">
+        <h2>Administración de Usuarios y Roles</h2>
+        <div class="inline-controls">
+          <select id="adminRoleFilter">
+            <option value="">Todos los roles</option>
+            <option value="Cliente">Cliente</option>
+            <option value="Vendedor">Vendedor</option>
+            <option value="Administrador">Administrador</option>
+          </select>
+          <button class="btn btn-outline btn-sm" id="btnRefreshAdmin">Filtrar</button>
+        </div>
+      </div>
+      <div class="card panel-card">
+        <div id="adminUsersTable"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Autenticación -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="authModalTitle">Iniciar Sesión</h3>
+        <button class="icon-close" data-close="authModal">&times;</button>
+      </div>
+
+      <div class="auth-switch">
+        <button class="tab-pill active" id="switchLogin">Entrar</button>
+        <button class="tab-pill" id="switchRegister">Crear cuenta</button>
+      </div>
+
+      <form id="loginForm" class="form-stack">
+        <label>Correo electrónico
+          <input type="email" id="loginEmail" required placeholder="cliente@artesanal.mx" />
+        </label>
+        <label>Contraseña
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </label>
+        <button type="submit" class="btn btn-primary full-width">Iniciar Sesión</button>
+        <div class="demo-box">
+          <small>Cuentas demo rápidas (entorno local):</small>
+          <div class="demo-buttons">
+            <button type="button" class="btn btn-sm btn-outline" data-demo="cliente">Cliente</button>
+            <button type="button" class="btn btn-sm btn-outline" data-demo="vendedor">Vendedor</button>
+            <button type="button" class="btn btn-sm btn-outline" data-demo="admin">Admin</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="registerForm" class="form-stack hidden">
+        <label>Nombre completo / Taller
+          <input type="text" id="regName" required placeholder="Elena Ruiz" />
+        </label>
+        <label>Correo electrónico
+          <input type="email" id="regEmail" required placeholder="elena@taller.mx" />
+        </label>
+        <label>Contraseña (mínimo 6 caracteres)
+          <input type="password" id="regPassword" required minlength="6" />
+        </label>
+        <label>Tipo de cuenta
+          <select id="regRole">
+            <option value="Cliente">Cliente (Comprador)</option>
+            <option value="Vendedor">Vendedor (Artesano)</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary full-width">Registrarme</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Carrito y Checkout -->
+  <div class="modal-backdrop hidden" id="cartModal">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>Mi Carrito de Compras</h3>
+        <button class="icon-close" data-close="cartModal">&times;</button>
+      </div>
+      <div id="cartItemsContainer"></div>
+      <form id="checkoutForm" class="form-stack checkout-box">
+        <label>Dirección de envío (validada vía API de Geolocalización)
+          <input type="text" id="shippingAddress" required placeholder="Av. Revolución 1020, Zona Centro, Tijuana, B.C." />
+        </label>
+        <div class="checkout-footer">
+          <div class="total-display">Total: <strong id="cartTotal">$0.00</strong></div>
+          <button type="submit" class="btn btn-primary">Confirmar Pedido</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Crear / Editar Producto (Vendedor) -->
+  <div class="modal-backdrop hidden" id="productModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="productModalTitle">Nuevo Producto</h3>
+        <button class="icon-close" data-close="productModal">&times;</button>
+      </div>
+      <form id="productForm" class="form-stack">
+        <input type="hidden" id="prodId" />
+        <label>Nombre del producto
+          <input type="text" id="prodName" required maxlength="120" />
+        </label>
+        <label>Descripción
+          <textarea id="prodDesc" rows="3" maxlength="500"></textarea>
+        </label>
+        <div class="grid-2">
+          <label>Precio (MXN)
+            <input type="number" id="prodPrice" step="0.01" min="1" required />
+          </label>
+          <label>Stock inicial
+            <input type="number" id="prodStock" min="0" required />
+          </label>
+        </div>
+        <label>Categoría
+          <select id="prodCategory" required></select>
+        </label>
+        <label>URL de imagen (opcional)
+          <input type="url" id="prodImage" placeholder="https://..." />
+        </label>
+        <button type="submit" class="btn btn-primary full-width">Guardar Producto</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

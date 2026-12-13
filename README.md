@@ -18,4 +18,6 @@ python -m http.server 5500
 Abre `http://localhost:5500`.
 
 ## Despliegue en GitHub Pages
-El repositorio incluye `.github/workflows/deploy-pages.yml`. En GitHub ve a **Settings → Pages → Build and deployment → Source** y selecciona **GitHub Actions** para publicar automáticamente en `https://cesarp-prado.github.io/Artesanal-Marketplace/`.
+El repositorio incluye `.github/workflows/deploy-pages.yml`. En GitHub ve a **Settings → Pages → Build and deployment → Source** y selecciona **GitHub Actions** para publicar automáticamente:
+- **Tienda principal:** `https://cesarp-prado.github.io/Artesanal-Marketplace/`
+- **Presentación Interactiva 3D con Guía IA:** `https://cesarp-prado.github.io/Artesanal-Marketplace/presentacion/`

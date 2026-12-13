@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación Interactiva — Mercado Artesanal</title>
+  <link rel="stylesheet" href="css/showcase.css" />
+</head>
+<body>
+  <!-- Fondo 3D sutil con Three.js -->
+  <canvas id="bg3dCanvas" aria-hidden="true"></canvas>
+
+  <!-- Pantalla de bienvenida (desbloquea audio en navegadores modernos) -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-card">
+      <span class="pill-tag">PRESENTACIÓN INTERACTIVA · PRODUCTO COMPLETO</span>
+      <h1>Mercado Artesanal</h1>
+      <p>
+        Conoce en menos de 2 minutos cómo diseñamos una plataforma e-commerce completa con
+        <strong>ASP.NET Core</strong>, <strong>SQL Server</strong> y un frontend estilo
+        <strong>Mercado Libre / Amazon</strong>, explicada de forma sencilla por nuestro guía 3D.
+      </p>
+      <div class="welcome-actions">
+        <button type="button" class="btn-start" id="btnStartExperience">
+          ▶ Iniciar presentación con audio
+        </button>
+      </div>
+      <small class="hint-note">Activa tu sonido para escuchar al guía y sus reacciones en tiempo real.</small>
+    </div>
+  </div>
+
+  <!-- Barra superior minimalista -->
+  <header class="top-nav">
+    <div class="container nav-inner">
+      <div class="brand-lockup">
+        <span class="brand-dot">MA</span>
+        <div>
+          <strong>Mercado Artesanal</strong>
+          <small>Showcase Interactivo · Frontend + Backend</small>
+        </div>
+      </div>
+
+      <div class="chapter-pills" id="chapterPills"></div>
+
+      <div class="nav-tools">
+        <button type="button" class="btn-ghost" id="btnMuteToggle" title="Silenciar / Activar audio">🔊 Audio</button>
+        <a href="../index.html" class="btn-outline-sm">Abrir Tienda</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Escenario Principal -->
+  <main class="container stage-grid">
+    <!-- Columna Izquierda: Escenario del Personaje Guía 3D -->
+    <section class="character-stage" id="characterStage">
+      <div class="character-badge" id="characterMoodBadge">● Guía listo</div>
+
+      <div class="character-frame" id="characterFrame">
+        <!-- Soporta imágenes por estado y reemplazo opcional con <video> .mp4 de Flow/Kling -->
+        <img id="characterImg" src="assets/personaje_base.jpg" alt="Guía 3D de Mercado Artesanal" />
+        <video id="characterVideo" class="hidden" playsinline muted></video>
+
+        <!-- Onda de voz animada -->
+        <div class="voice-bars" id="voiceBars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Subtítulos sincronizados -->
+      <div class="subtitle-box">
+        <p id="subtitleText">Haz clic en "Iniciar presentación" para comenzar el recorrido.</p>
+      </div>
+
+      <!-- Controles de reproducción -->
+      <div class="player-controls">
+        <button type="button" class="ctrl-btn" id="btnPrevStep">⟵ Anterior</button>
+        <button type="button" class="ctrl-btn primary" id="btnPlayPause">▶ Reproducir</button>
+        <button type="button" class="ctrl-btn" id="btnNextStep">Siguiente ⟶</button>
+      </div>
+
+      <!-- Botones discretos para probar las reacciones humorísticas al instante -->
+      <details class="demo-reactions">
+        <summary>Probar reacciones interactivas del guía</summary>
+        <div class="reaction-btns">
+          <button type="button" id="btnTestMouseReact">🐭 Mouse brusco</button>
+          <button type="button" id="btnTestDramaReact">👑 Abandono &amp; Regreso</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- Columna Derecha: Contenido Explicativo + Analogía + Ventana 3D Flotante -->
+    <section class="content-stage">
+      <div class="slide-card" id="slideCard">
+        <div class="slide-meta">
+          <span class="step-tag" id="slideTag">CAPÍTULO 1 / 5</span>
+          <span class="tech-tag" id="slideTech">Visión General</span>
+        </div>
+        <h2 id="slideTitle">El punto de encuentro para artesanos locales</h2>
+        <p class="slide-lead" id="slideLead"></p>
+
+        <div class="analogy-box" id="analogyBox">
+          <strong id="analogyLabel">💡 En palabras simples:</strong>
+          <p id="analogyText"></p>
+        </div>
+
+        <div class="feature-grid" id="featureGrid"></div>
+      </div>
+
+      <!-- Ventana flotante 3D con bordes redondeados hacia GitHub Pages -->
+      <div class="floating-portal-wrap" id="floatingPortalWrap">
+        <a href="https://cesarp-prado.github.io/Artesanal-Marketplace/"
+           target="_blank"
+           rel="noopener"
+           class="floating-3d-window"
+           id="floating3dWindow">
+          <div class="window-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="window-url">cesarp-prado.github.io/Artesanal-Marketplace</span>
+          </div>
+          <div class="window-body">
+            <div>
+              <span class="live-chip">● DISPONIBLE EN LÍNEA</span>
+              <h3>Entra ahora a Mercado Artesanal</h3>
+              <p>Explora los 14 productos, prueba el carrito, agrega tarjetas demo y revisa el Modo Dual automático.</p>
+            </div>
+            <span class="cta-arrow">Visitar Web ↗</span>
+          </div>
+        </a>
+
+        <div class="repo-links">
+          <a href="https://github.com/CesarP-Prado/Artesanal-Marketplace" target="_blank" rel="noopener">Repo Frontend (GitHub)</a>
+          <span>·</span>
+          <a href="https://github.com/CesarP-Prado/Artesanal-Marketplace-Backend" target="_blank" rel="noopener">Repo Backend ASP.NET Core (GitHub)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/showcase.js"></script>
+</body>
+</html>

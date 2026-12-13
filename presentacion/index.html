@@ -7,10 +7,9 @@
   <link rel="stylesheet" href="css/showcase.css" />
 </head>
 <body>
-  <!-- Fondo 3D sutil con Three.js -->
   <canvas id="bg3dCanvas" aria-hidden="true"></canvas>
 
-  <!-- Pantalla de bienvenida (desbloquea audio en navegadores modernos) -->
+  <!-- Pantalla de bienvenida (desbloquea audio + Web Audio API) -->
   <div class="welcome-overlay" id="welcomeOverlay">
     <div class="welcome-card">
       <span class="pill-tag">PRESENTACIÓN INTERACTIVA · PRODUCTO COMPLETO</span>
@@ -18,14 +17,14 @@
       <p>
         Conoce en menos de 2 minutos cómo diseñamos una plataforma e-commerce completa con
         <strong>ASP.NET Core</strong>, <strong>SQL Server</strong> y un frontend estilo
-        <strong>Mercado Libre / Amazon</strong>, explicada de forma sencilla por nuestro guía 3D.
+        <strong>Mercado Libre / Amazon</strong>, guiada por nuestro personaje interactivo.
       </p>
       <div class="welcome-actions">
         <button type="button" class="btn-start" id="btnStartExperience">
           ▶ Iniciar presentación con audio
         </button>
       </div>
-      <small class="hint-note">Activa tu sonido para escuchar al guía y sus reacciones en tiempo real.</small>
+      <small class="hint-note">Activa tu sonido para escuchar al guía y ver sus reacciones en tiempo real.</small>
     </div>
   </div>
 
@@ -43,6 +42,7 @@
       <div class="chapter-pills" id="chapterPills"></div>
 
       <div class="nav-tools">
+        <button type="button" class="btn-ghost" id="btnAvatarMode" title="Alternar entre Rig Animado (lip-sync) y Renders 3D">🎭 Rig Fluido</button>
         <button type="button" class="btn-ghost" id="btnMuteToggle" title="Silenciar / Activar audio">🔊 Audio</button>
         <a href="../index.html" class="btn-outline-sm">Abrir Tienda</a>
       </div>
@@ -51,34 +51,34 @@
 
   <!-- Escenario Principal -->
   <main class="container stage-grid">
-    <!-- Columna Izquierda: Escenario del Personaje Guía 3D -->
+    <!-- Columna Izquierda: Escenario del Personaje Guía -->
     <section class="character-stage" id="characterStage">
-      <div class="character-badge" id="characterMoodBadge">● Guía listo</div>
+      <div class="stage-top-row">
+        <div class="character-badge" id="characterMoodBadge">● Guía listo</div>
+        <div class="kinetic-callout" id="kineticCallout">LISTO PARA INICIAR</div>
+      </div>
 
       <div class="character-frame" id="characterFrame">
-        <!-- Soporta imágenes por estado y reemplazo opcional con <video> .mp4 de Flow/Kling -->
-        <img id="characterImg" src="assets/personaje_base.jpg" alt="Guía 3D de Mercado Artesanal" />
-        <video id="characterVideo" class="hidden" playsinline muted></video>
+        <!-- Rig Articulado fluido (default) -->
+        <div id="rigContainer" class="rig-container"></div>
+        <!-- Fallback / modo alterno de renders 3D estáticos -->
+        <img id="characterImg" class="hidden" src="assets/personaje_base.jpg" alt="Guía 3D de Mercado Artesanal" />
 
-        <!-- Onda de voz animada -->
         <div class="voice-bars" id="voiceBars" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span>
         </div>
       </div>
 
-      <!-- Subtítulos sincronizados -->
       <div class="subtitle-box">
         <p id="subtitleText">Haz clic en "Iniciar presentación" para comenzar el recorrido.</p>
       </div>
 
-      <!-- Controles de reproducción -->
       <div class="player-controls">
         <button type="button" class="ctrl-btn" id="btnPrevStep">⟵ Anterior</button>
         <button type="button" class="ctrl-btn primary" id="btnPlayPause">▶ Reproducir</button>
         <button type="button" class="ctrl-btn" id="btnNextStep">Siguiente ⟶</button>
       </div>
 
-      <!-- Botones discretos para probar las reacciones humorísticas al instante -->
       <details class="demo-reactions">
         <summary>Probar reacciones interactivas del guía</summary>
         <div class="reaction-btns">
@@ -88,14 +88,14 @@
       </details>
     </section>
 
-    <!-- Columna Derecha: Contenido Explicativo + Analogía + Ventana 3D Flotante -->
+    <!-- Columna Derecha: Contenido Explicativo + Tipografía Cinética + Ventana 3D Flotante -->
     <section class="content-stage">
       <div class="slide-card" id="slideCard">
         <div class="slide-meta">
           <span class="step-tag" id="slideTag">CAPÍTULO 1 / 5</span>
           <span class="tech-tag" id="slideTech">Visión General</span>
         </div>
-        <h2 id="slideTitle">El punto de encuentro para artesanos locales</h2>
+        <h2 id="slideTitle">Un canal propio para artesanos mexicanos</h2>
         <p class="slide-lead" id="slideLead"></p>
 
         <div class="analogy-box" id="analogyBox">
@@ -118,10 +118,15 @@
             <span class="window-url">cesarp-prado.github.io/Artesanal-Marketplace</span>
           </div>
           <div class="window-body">
-            <div>
+            <div class="mini-preview-copy">
               <span class="live-chip">● DISPONIBLE EN LÍNEA</span>
               <h3>Entra ahora a Mercado Artesanal</h3>
-              <p>Explora los 14 productos, prueba el carrito, agrega tarjetas demo y revisa el Modo Dual automático.</p>
+              <p>Explora los 14 productos, prueba las reseñas, Q&amp;A, tarjetas demo y Modo Dual automático.</p>
+              <div class="mini-chips-row">
+                <span>🏺 14 Artesanías</span>
+                <span>🏪 4 Talleres</span>
+                <span>💳 Checkout</span>
+              </div>
             </div>
             <span class="cta-arrow">Visitar Web ↗</span>
           </div>

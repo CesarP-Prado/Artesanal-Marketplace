@@ -1,24 +1,21 @@
-# Artesanal Marketplace — Frontend Web
+# Artesanal Marketplace — Frontend Web (Estilo Mercado Libre / Amazon)
 
-Interfaz web ligera (HTML5, CSS3 y JavaScript modular sin dependencias) diseñada para consumir los servicios REST de **Artesanal Marketplace API** (`Artesanal-Marketplace-Backend`).
+Aplicación web modular (HTML5, CSS3 y JavaScript ES6 sin dependencias externas) conectada al backend **Artesanal Marketplace API** (`Artesanal-Marketplace-Backend`) y lista para desplegarse en **GitHub Pages** mediante **GitHub Actions**.
 
-## Funcionalidades incluidas
-- **Catálogo público:** Búsqueda por nombre, filtro por categoría y disponibilidad en tiempo real.
-- **Autenticación JWT y RBAC:** Registro, inicio de sesión y botones de acceso rápido para probar los roles `Cliente`, `Vendedor` y `Administrador`.
-- **Carrito y pedidos (Cliente):** Validación de dirección mediante servicio de geolocalización, creación de orden transaccional, simulación de pago webhook y consulta de historial (`Mis Pedidos`).
-- **Panel de Vendedor:** Alta, edición y desactivación lógica de productos propios junto con métricas de ventas y productos más vendidos.
-- **Panel de Administración:** Consulta de usuarios filtrada por rol.
+## Funcionalidades principales
+- **Home y Catálogo E-commerce:** Buscador global por categoría y texto, filtros de envío gratis, ordenamiento (*menor precio*, *mayor precio*, *mejor calificados*) y tarjetas con insignia de descuento y favoritos.
+- **Ficha de Producto (`#/producto/{id}`):** Galería multi-imagen con miniaturas interactivas, ficha técnica artesanal, *Buy Box*, tarjeta del vendedor verificado, **Preguntas y Respuestas** al vendedor y **Opiniones/Reseñas** con desglose de estrellas.
+- **Perfil Público de Tienda (`#/tienda/{idVendedor}`):** Presentación del taller artesanal, reputación, ventas completadas y catálogo filtrado.
+- **Carrito y Checkout Multi-Paso (`#/carrito`, `#/checkout`):** Cupones de descuento (`ARTESANO10`, `BIENVENIDO15`), direcciones guardadas, **agregar tarjeta de pago** con vista previa interactiva, confirmación y rastreo visual en **Mis Pedidos** (`#/mis-pedidos`).
+- **Mi Cuenta, Favoritos, Panel Vendedor y Administración:** Gestión de direcciones/tarjetas, lista de deseos, control de estados de envío, publicación multi-imagen de productos y reporte analítico de ventas.
+- **Botones de datos de prueba:** En todos los formularios (login, registro, preguntas, reseñas, direcciones, tarjetas y alta de productos).
+- **Modo Dual automático (Live API + Modo Demo GitHub Pages):** Si el backend en `http://localhost:5161` está activo, consume SQL Server en vivo; si se abre desde GitHub Pages sin servidor encendido, activa automáticamente el almacenamiento demo en `localStorage`.
 
 ## Cómo ejecutarlo localmente
-
-1. Asegúrate de tener corriendo el backend en `http://localhost:5161` (ver repositorio `Artesanal-Marketplace-Backend`).
-2. Sirve esta carpeta con cualquier servidor estático local, por ejemplo:
-
 ```bash
 python -m http.server 5500
 ```
+Abre `http://localhost:5500`.
 
-3. Abre en tu navegador:
-   - `http://localhost:5500`
-
-> Desde el campo superior **API** puedes cambiar la URL base si el backend corre en otro puerto.
+## Despliegue en GitHub Pages
+El repositorio incluye `.github/workflows/deploy-pages.yml`. En GitHub ve a **Settings → Pages → Build and deployment → Source** y selecciona **GitHub Actions** para publicar automáticamente en `https://cesarp-prado.github.io/Artesanal-Marketplace/`.

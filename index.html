@@ -3,87 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mercado Artesanal Local — Marketplace</title>
+  <title>Mercado Artesanal — Marketplace de Artesanías Mexicanas</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <span class="brand-mark">MA</span>
+  <!-- Header principal estilo Amazon / Mercado Libre -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="#/" class="brand">
+        <span class="brand-badge">MA</span>
         <div>
           <strong>Mercado Artesanal</strong>
-          <small>Hecho a mano · Comercio Local</small>
+          <small>Directo de talleres mexicanos</small>
         </div>
+      </a>
+
+      <div class="ship-pill" title="Zona de envío verificada">
+        <span class="ship-label">Enviar a</span>
+        <strong id="headerLocation">Tijuana, B.C.</strong>
       </div>
 
-      <nav class="nav-tabs" id="navTabs">
-        <button class="nav-btn active" data-view="catalog">Catálogo</button>
-        <button class="nav-btn hidden" data-view="orders" id="tabOrders">Mis Pedidos</button>
-        <button class="nav-btn hidden" data-view="vendor" id="tabVendor">Panel Vendedor</button>
-        <button class="nav-btn hidden" data-view="admin" id="tabAdmin">Administración</button>
-      </nav>
+      <form class="search-box" id="globalSearchForm">
+        <select id="globalCatSelect" aria-label="Categoría">
+          <option value="">Todas</option>
+        </select>
+        <input type="search" id="globalSearchInput" placeholder="Buscar barro negro, rebozos, alebrijes, plata..." />
+        <button type="submit" class="search-submit" aria-label="Buscar">Buscar</button>
+      </form>
 
-      <div class="topbar-actions">
-        <button class="btn btn-outline" id="btnCart">
-          Carrito (<span id="cartCount">0</span>)
-        </button>
-        <div id="authArea">
-          <button class="btn btn-primary" id="btnOpenAuth">Iniciar Sesión</button>
+      <div class="header-actions">
+        <div id="authArea"></div>
+        <a href="#/favoritos" class="header-link" id="linkFavs">
+          <span>Favoritos</span>
+          <span class="pill-count" id="favCount">0</span>
+        </a>
+        <a href="#/carrito" class="header-link cart-link">
+          <span>Carrito</span>
+          <span class="pill-count accent" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Sub-barra de categorías y modo Dual -->
+    <div class="subbar">
+      <div class="container subbar-inner">
+        <nav class="cat-strip" id="subbarCategories"></nav>
+        <div class="mode-bar">
+          <span class="mode-badge" id="modeBadge">● Verificando...</span>
+          <button type="button" class="btn-link-light" id="btnToggleMode">Cambiar modo</button>
+          <button type="button" class="btn-link-light" id="btnConfigApi">API</button>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="container main-content">
-    <!-- Vista: Catálogo Público -->
-    <section id="view-catalog" class="view active">
-      <div class="hero-banner">
-        <div>
-          <h1>Piezas únicas creadas por artesanos locales</h1>
-          <p>Descubre alfarería, textiles, madera tallada, joyería y cestería directamente de talleres independientes.</p>
+  <main class="container page-shell" id="appRoot">
+    <!-- Vista: Home / Catálogo -->
+    <section id="view-home" class="view active">
+      <div class="promo-hero">
+        <div class="promo-copy">
+          <span class="promo-tag">ARTECH · COMPRA DIRECTA AL ARTESANO</span>
+          <h1>Artesanías auténticas con envío protegido a todo México</h1>
+          <p>Usa el cupón <strong>ARTESANO10</strong> (10% OFF) o <strong>BIENVENIDO15</strong> (15% OFF) en tu checkout.</p>
+          <div class="promo-actions">
+            <a href="#/tienda/2" class="btn btn-amber">Explorar Taller Oaxaca</a>
+            <a href="#/tienda/3" class="btn btn-dark-outline">Ver Textiles de Chiapas</a>
+          </div>
         </div>
-        <div class="api-pill">
-          <span>API:</span>
-          <input type="text" id="apiBaseInput" value="http://localhost:5161" aria-label="URL base de la API" />
-          <button class="btn btn-sm btn-outline" id="btnSaveApi">Conectar</button>
+        <div class="promo-highlights">
+          <div class="highlight-chip"><strong>Envío Gratis</strong><span>En piezas seleccionadas</span></div>
+          <div class="highlight-chip"><strong>Compra Protegida</strong><span>Pago verificado por webhook</span></div>
+          <div class="highlight-chip"><strong>Talleres Verificados</strong><span>Origen y técnica certificada</span></div>
         </div>
       </div>
 
-      <div class="filters-bar">
-        <input type="search" id="searchInput" placeholder="Buscar artesanía por nombre o descripción..." />
-        <select id="categoryFilter">
-          <option value="">Todas las categorías</option>
-        </select>
-        <button class="btn btn-primary" id="btnSearch">Buscar</button>
+      <div class="toolbar">
+        <div class="toolbar-info">
+          <strong id="resultsTitle">Catálogo artesanal</strong>
+          <span id="resultsCount">0 resultados</span>
+        </div>
+        <div class="toolbar-controls">
+          <label>
+            Ordenar por:
+            <select id="sortSelect">
+              <option value="">Más relevantes</option>
+              <option value="precio_asc">Menor precio</option>
+              <option value="precio_desc">Mayor precio</option>
+              <option value="mejor_calificados">Mejor calificados</option>
+            </select>
+          </label>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="freeShipOnly" />
+            Solo envío gratis
+          </label>
+        </div>
       </div>
 
       <div id="catalogGrid" class="products-grid"></div>
     </section>
 
-    <!-- Vista: Mis Pedidos (Cliente) -->
+    <!-- Vista: Detalle de Producto (Mercado Libre / Amazon) -->
+    <section id="view-product" class="view">
+      <div id="productDetailContainer"></div>
+    </section>
+
+    <!-- Vista: Perfil Público de Tienda / Vendedor -->
+    <section id="view-store" class="view">
+      <div id="storeProfileContainer"></div>
+    </section>
+
+    <!-- Vista: Carrito Completo -->
+    <section id="view-cart" class="view">
+      <div id="cartViewContainer"></div>
+    </section>
+
+    <!-- Vista: Checkout Multi-Paso -->
+    <section id="view-checkout" class="view">
+      <div id="checkoutViewContainer"></div>
+    </section>
+
+    <!-- Vista: Mis Pedidos con Rastreo -->
     <section id="view-orders" class="view">
       <div class="section-head">
-        <h2>Mis Pedidos</h2>
+        <h2>Mis Pedidos y Rastreo</h2>
         <button class="btn btn-outline btn-sm" id="btnRefreshOrders">Actualizar</button>
       </div>
       <div id="ordersList" class="stack-list"></div>
     </section>
 
+    <!-- Vista: Favoritos -->
+    <section id="view-favorites" class="view">
+      <div class="section-head">
+        <h2>Mis Favoritos</h2>
+      </div>
+      <div id="favoritesGrid" class="products-grid"></div>
+    </section>
+
+    <!-- Vista: Mi Cuenta (Direcciones y Tarjetas) -->
+    <section id="view-account" class="view">
+      <div id="accountViewContainer"></div>
+    </section>
+
     <!-- Vista: Panel Vendedor -->
     <section id="view-vendor" class="view">
       <div class="section-head">
-        <h2>Panel de Vendedor</h2>
-        <button class="btn btn-primary" id="btnNewProduct">+ Nuevo Producto</button>
+        <h2>Panel de Vendedor — Gestión del Taller</h2>
+        <button class="btn btn-primary" id="btnNewProduct">+ Publicar Artesanía</button>
       </div>
-
       <div class="stats-grid" id="vendorStats"></div>
-
-      <div class="card panel-card">
-        <h3>Productos más vendidos</h3>
-        <div id="vendorTopProducts"></div>
+      <div class="two-col-panel">
+        <div class="card panel-card">
+          <h3>Productos más vendidos</h3>
+          <div id="vendorTopProducts"></div>
+        </div>
+        <div class="card panel-card">
+          <h3>Pedidos recibidos (Control de envío)</h3>
+          <div id="vendorOrdersList"></div>
+        </div>
       </div>
-
       <div class="card panel-card">
         <h3>Mi Catálogo Activo</h3>
         <div id="vendorProductsList"></div>
@@ -93,7 +170,7 @@
     <!-- Vista: Panel Administrador -->
     <section id="view-admin" class="view">
       <div class="section-head">
-        <h2>Administración de Usuarios y Roles</h2>
+        <h2>Administración de Plataforma</h2>
         <div class="inline-controls">
           <select id="adminRoleFilter">
             <option value="">Todos los roles</option>
@@ -110,6 +187,19 @@
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Mercado Artesanal</strong> · Plataforma de comercio artesanal mexicano (ASP.NET Core + SQL Server + Web Modular)
+      </div>
+      <div class="footer-links">
+        <a href="#/">Catálogo</a>
+        <a href="#/carrito">Carrito</a>
+        <a href="#/cuenta">Mi Cuenta</a>
+      </div>
+    </div>
+  </footer>
+
   <!-- Modal: Autenticación -->
   <div class="modal-backdrop hidden" id="authModal">
     <div class="modal-card">
@@ -117,7 +207,6 @@
         <h3 id="authModalTitle">Iniciar Sesión</h3>
         <button class="icon-close" data-close="authModal">&times;</button>
       </div>
-
       <div class="auth-switch">
         <button class="tab-pill active" id="switchLogin">Entrar</button>
         <button class="tab-pill" id="switchRegister">Crear cuenta</button>
@@ -132,7 +221,7 @@
         </label>
         <button type="submit" class="btn btn-primary full-width">Iniciar Sesión</button>
         <div class="demo-box">
-          <small>Cuentas demo rápidas (entorno local):</small>
+          <small>Cuentas demo rápidas (1 clic para rellenar):</small>
           <div class="demo-buttons">
             <button type="button" class="btn btn-sm btn-outline" data-demo="cliente">Cliente</button>
             <button type="button" class="btn btn-sm btn-outline" data-demo="vendedor">Vendedor</button>
@@ -142,77 +231,109 @@
       </form>
 
       <form id="registerForm" class="form-stack hidden">
+        <div class="inline-end">
+          <button type="button" class="btn btn-sm btn-outline" id="btnFillRegisterDemo">Rellenar datos de prueba</button>
+        </div>
         <label>Nombre completo / Taller
-          <input type="text" id="regName" required placeholder="Elena Ruiz" />
+          <input type="text" id="regName" required />
         </label>
         <label>Correo electrónico
-          <input type="email" id="regEmail" required placeholder="elena@taller.mx" />
+          <input type="email" id="regEmail" required />
         </label>
         <label>Contraseña (mínimo 6 caracteres)
           <input type="password" id="regPassword" required minlength="6" />
         </label>
-        <label>Tipo de cuenta
-          <select id="regRole">
-            <option value="Cliente">Cliente (Comprador)</option>
-            <option value="Vendedor">Vendedor (Artesano)</option>
-          </select>
-        </label>
-        <button type="submit" class="btn btn-primary full-width">Registrarme</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Carrito y Checkout -->
-  <div class="modal-backdrop hidden" id="cartModal">
-    <div class="modal-card modal-wide">
-      <div class="modal-head">
-        <h3>Mi Carrito de Compras</h3>
-        <button class="icon-close" data-close="cartModal">&times;</button>
-      </div>
-      <div id="cartItemsContainer"></div>
-      <form id="checkoutForm" class="form-stack checkout-box">
-        <label>Dirección de envío (validada vía API de Geolocalización)
-          <input type="text" id="shippingAddress" required placeholder="Av. Revolución 1020, Zona Centro, Tijuana, B.C." />
-        </label>
-        <div class="checkout-footer">
-          <div class="total-display">Total: <strong id="cartTotal">$0.00</strong></div>
-          <button type="submit" class="btn btn-primary">Confirmar Pedido</button>
+        <div class="grid-2">
+          <label>Tipo de cuenta
+            <select id="regRole">
+              <option value="Cliente">Cliente (Comprador)</option>
+              <option value="Vendedor">Vendedor (Artesano)</option>
+            </select>
+          </label>
+          <label>Ciudad
+            <input type="text" id="regCity" placeholder="Ej. Oaxaca, Oax." />
+          </label>
         </div>
+        <button type="submit" class="btn btn-primary full-width">Registrarme</button>
       </form>
     </div>
   </div>
 
   <!-- Modal: Crear / Editar Producto (Vendedor) -->
   <div class="modal-backdrop hidden" id="productModal">
-    <div class="modal-card">
+    <div class="modal-card modal-wide">
       <div class="modal-head">
-        <h3 id="productModalTitle">Nuevo Producto</h3>
+        <h3 id="productModalTitle">Publicar Artesanía</h3>
         <button class="icon-close" data-close="productModal">&times;</button>
       </div>
       <form id="productForm" class="form-stack">
         <input type="hidden" id="prodId" />
+        <div class="inline-end">
+          <button type="button" class="btn btn-sm btn-outline" id="btnFillProductDemo">Rellenar producto de prueba</button>
+        </div>
         <label>Nombre del producto
           <input type="text" id="prodName" required maxlength="120" />
         </label>
-        <label>Descripción
-          <textarea id="prodDesc" rows="3" maxlength="500"></textarea>
+        <label>Descripción detallada
+          <textarea id="prodDesc" rows="3" maxlength="800"></textarea>
         </label>
-        <div class="grid-2">
-          <label>Precio (MXN)
+        <div class="grid-3">
+          <label>Precio actual (MXN)
             <input type="number" id="prodPrice" step="0.01" min="1" required />
           </label>
-          <label>Stock inicial
+          <label>Precio anterior (opcional)
+            <input type="number" id="prodOldPrice" step="0.01" min="0" />
+          </label>
+          <label>Stock disponible
             <input type="number" id="prodStock" min="0" required />
           </label>
         </div>
-        <label>Categoría
-          <select id="prodCategory" required></select>
+        <div class="grid-2">
+          <label>Categoría
+            <select id="prodCategory" required></select>
+          </label>
+          <label>Origen (Municipio / Estado)
+            <input type="text" id="prodOrigin" placeholder="Ej. Tonalá, Jalisco" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>Materiales
+            <input type="text" id="prodMaterials" placeholder="Ej. Barro vidriado" />
+          </label>
+          <label>Técnica artesanal
+            <input type="text" id="prodTechnique" placeholder="Ej. Modelado manual" />
+          </label>
+        </div>
+        <label>URLs de galería de imágenes (una por línea)
+          <textarea id="prodImages" rows="3" placeholder="https://..."></textarea>
         </label>
-        <label>URL de imagen (opcional)
-          <input type="url" id="prodImage" placeholder="https://..." />
+        <label class="checkbox-inline">
+          <input type="checkbox" id="prodFreeShip" checked />
+          Ofrecer envío gratis
         </label>
-        <button type="submit" class="btn btn-primary full-width">Guardar Producto</button>
+        <button type="submit" class="btn btn-primary full-width">Guardar Publicación</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal: Configurar URL de API -->
+  <div class="modal-backdrop hidden" id="apiModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Conexión Backend / Modo Demo</h3>
+        <button class="icon-close" data-close="apiModal">&times;</button>
+      </div>
+      <div class="form-stack">
+        <p class="muted-text">Cuando el backend ASP.NET Core esté activo en tu equipo o servidor, desactiva el Modo Demo para consumir SQL Server en vivo.</p>
+        <label>URL Base de la API REST
+          <input type="url" id="apiBaseInput" value="http://localhost:5161" />
+        </label>
+        <label class="checkbox-inline">
+          <input type="checkbox" id="chkDemoMode" />
+          Usar Modo Demo local (ideal para GitHub Pages sin servidor)
+        </label>
+        <button type="button" class="btn btn-primary full-width" id="btnSaveApiSettings">Aplicar configuración</button>
+      </div>
     </div>
   </div>
 

@@ -73,6 +73,19 @@
         <p id="subtitleText">Haz clic en "Iniciar presentación" para comenzar el recorrido.</p>
       </div>
 
+      <div class="long-return-panel hidden" id="longReturnPanel">
+        <p class="long-return-title">¿Cómo quieres continuar?</p>
+        <div class="long-return-actions">
+          <button type="button" class="ctrl-btn primary" id="btnContinueFromLong">▶ Continuar presentación</button>
+          <button type="button" class="ctrl-btn amber" id="btnGoToWebFromLong">🚀 Visitar Web ↗</button>
+        </div>
+      </div>
+
+      <div class="restart-panel hidden" id="restartPanel">
+        <p>Modo silencioso activo. El guía no reproducirá más audio hasta que reinicies.</p>
+        <button type="button" class="ctrl-btn primary" id="btnRestartPresentation">↻ Reiniciar presentación</button>
+      </div>
+
       <div class="player-controls">
         <button type="button" class="ctrl-btn" id="btnPrevStep">⟵ Anterior</button>
         <button type="button" class="ctrl-btn primary" id="btnPlayPause">▶ Reproducir</button>
@@ -84,6 +97,8 @@
         <div class="reaction-btns">
           <button type="button" id="btnTestMouseReact">🐭 Mouse brusco</button>
           <button type="button" id="btnTestDramaReact">👑 Abandono &amp; Regreso</button>
+          <button type="button" id="btnTestLongReturn">⏳ Regreso largo</button>
+          <button type="button" id="btnTestPatientThanks">🌟 Buen espectador</button>
         </div>
       </details>
     </section>

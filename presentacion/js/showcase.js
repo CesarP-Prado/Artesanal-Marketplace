@@ -10,10 +10,10 @@ const CHAPTERS = [
     lead: "Mercado Artesanal conecta directamente a talleres locales con compradores de todo el país, eliminando la venta desorganizada por mensajes.",
     analogyTitle: "💡 En palabras simples:",
     analogy: "Antes, los artesanos dependían solo de publicaciones sueltas en redes sociales que se pierden rápido. Ahora tienen su propia tienda organizada, con inventario real y pagos rastreables.",
-    audio: "audio/01_intro.mp3",
+    audio: "audio/01_intro.wav",
     pose: "presenting",
     callouts: ["BIENVENIDO", "MERCADO ARTESANAL", "VENTA DIRECTA", "SIN REDES SUELTAS"],
-    subtitle: "¡Hola! Qué gusto tenerte por aquí. Soy tu guía en esta presentación de Mercado Artesanal, una plataforma creada para que artesanos y productores locales vendan sus piezas en línea sin depender solo de redes sociales.",
+    subtitle: "¡Qué onda! Qué gusto tenerte por aquí. Soy tu guía en esta presentación de Mercado Artesanal, la plataforma que armamos para que los artesanos y productores locales vendan sus piezas en línea sin depender solo de publicaciones sueltas en redes.",
     features: [
       { title: "4 Talleres Verificados", text: "Oaxaca, Chiapas, Taxco y Michoacán con perfiles propios de tienda." },
       { title: "14 Piezas Catalogadas", text: "Alfarería, textiles, madera tallada, joyería y cestería." },
@@ -30,10 +30,10 @@ const CHAPTERS = [
     lead: "Diseñado para que comprar artesanías sea tan familiar e intuitivo como en las plataformas más grandes del mundo.",
     analogyTitle: "🍽️ Analogía del Restaurante (El Comedor):",
     analogy: "Piensa en el Frontend como el comedor y la vitrina de un restaurante: todo luce atractivo, ordenado y fácil de pedir, desde las fotos del platillo hasta el carrito.",
-    audio: "audio/02_frontend.mp3",
+    audio: "audio/02_frontend.wav",
     pose: "pointing",
     callouts: ["EL FRONTEND", "EL COMEDOR", "MERCADO LIBRE / AMAZON", "CARRITO Y RASTREO"],
-    subtitle: "Empecemos por lo que ves en pantalla: el Frontend. Piensa en esto como el comedor y la vitrina de un restaurante. Está inspirado en tiendas reales como Mercado Libre y Amazon, con galería de fotos, preguntas al vendedor, reseñas, carrito, tarjetas y rastreo de envío.",
+    subtitle: "Empecemos por lo que ves en pantalla: el fróntend. Piensa en esto como el comedor y la vitrina de un restaurante. Está inspirado en tiendas que ya conoces como Mercado Libre y Amazon, con galería de fotos, preguntas al vendedor, reseñas reales, carrito, tarjetas y rastreo de envío.",
     features: [
       { title: "Ficha Multi-Imagen", text: "Galería con miniaturas, ficha técnica artesanal y porcentaje de descuento." },
       { title: "Preguntas y Reseñas", text: "Sección Q&A directa al taller y opiniones con desglose de estrellas." },
@@ -50,10 +50,10 @@ const CHAPTERS = [
     lead: "Toda la lógica crítica de negocio, seguridad e inventario vive protegida del lado del servidor con 27 procedimientos almacenados.",
     analogyTitle: "👨‍🍳 Analogía del Restaurante (La Cocina y el Almacén):",
     analogy: "Imagina que el Backend es la cocina y el almacén: el cliente nunca entra ahí desde su mesa, pero ahí se valida su identidad, se revisa que sí queden ingredientes (stock) y se guarda cada ticket sin errores.",
-    audio: "audio/03_backend.mp3",
+    audio: "audio/03_backend.wav",
     pose: "presenting",
     callouts: ["EL BACKEND", "COCINA Y ALMACÉN", "TOKENS JWT + ROLES", "SQL SERVER ACID"],
-    subtitle: "Ahora bien, ¿qué hace que todo funcione seguro? Imagina que el Backend en ASP.NET Core es como la cocina y el almacén de ese restaurante: el cliente nunca entra ahí, pero todo lo que disfruta en su mesa se prepara, se valida con tokens de seguridad y roles, y se guarda en SQL Server sin perder inventario.",
+    subtitle: "Ahora bien, ¿qué hace que todo esto funcione seguro? Imagina que el báckend en ASP.NET Core es como la cocina y el almacén de ese restaurante: el cliente nunca entra ahí, pero todo lo que disfruta en su mesa se prepara, se valida con tokens de seguridad y roles, y se guarda en SQL Server sin perder inventario.",
     features: [
       { title: "Seguridad JWT + PBKDF2", text: "Tokens firmados, refresh tokens rotatorios y contraseñas con sal aleatoria." },
       { title: "Transacciones ACID", text: "sp_CrearPedido bloquea filas (UPDLOCK) para evitar vender piezas agotadas." },
@@ -70,10 +70,10 @@ const CHAPTERS = [
     lead: "En lugar de reinventar mapas o pasarelas, el backend consume APIs externas usando clientes HTTP nombrados que evitan agotar sockets.",
     analogyTitle: "🚚 Analogía de Reparto y Caja:",
     analogy: "Es como usar un repartidor con GPS real para verificar la dirección de entrega y una terminal bancaria que avisa por radio (webhook) en cuanto el pago fue aprobado.",
-    audio: "audio/04_integraciones.mp3",
+    audio: "audio/04_integraciones.wav",
     pose: "pointing",
     callouts: ["APIS EXTERNAS", "OPENSTREETMAP", "CUPONES", "WEBHOOKS SEGUROS"],
-    subtitle: "Además, nuestra API no trabaja aislada: usa una fábrica de clientes HTTP para conectarse con servicios externos, validando tu dirección con mapas reales de OpenStreetMap, aplicando cupones y confirmando pagos mediante webhooks seguros.",
+    subtitle: "Además, nuestra API no trabaja aislada: se conecta directo con servicios externos reales, validando tu dirección con mapas de OpenStreetMap, aplicando cupones y confirmando pagos mediante webhooks seguros.",
     features: [
       { title: "Nominatim / OpenStreetMap", text: "Normaliza direcciones de envío y obtiene coordenadas geográficas reales." },
       { title: "Webhook HMAC-SHA256", text: "Valida firma criptográfica X-Webhook-Signature antes de marcar Pagado." },
@@ -90,11 +90,11 @@ const CHAPTERS = [
     lead: "Todo el proyecto cuenta con datos precargados y botones de datos de prueba en cada formulario para que evalúes el flujo completo en segundos.",
     analogyTitle: "🚀 Listo para explorar:",
     analogy: "Haz clic en la ventana flotante aquí abajo para abrir la tienda real. Si no tienes el servidor local encendido, la web activa su Modo Demo automático para que pruebes todo sin trabas.",
-    audio: "audio/05_cta_github.mp3",
+    audio: "audio/05_cta_github.wav",
     pose: "pointing",
     highlightPortal: true,
     callouts: ["¡PRUÉBALO!", "VENTANA 3D", "GITHUB PAGES", "¡DATE UNA VUELTA!"],
-    subtitle: "Y lo mejor: no tienes que imaginarlo, ya puedes probarlo tú mismo. Haz clic en la ventana flotante que ves aquí a mi lado para entrar al Marketplace en GitHub Pages, o revisa el código completo. ¡Adelante, date una vuelta!",
+    subtitle: "Y lo mejor de todo: no tienes que imaginártelo, ya puedes probarlo tú mismo. Haz clic en la ventana flotante que ves aquí a mi lado para entrar al Marketplace en GitHub Pages, o échale un ojo al código completo. ¡Adelante, date una vuelta!",
     features: [
       { title: "Cuentas Demo a 1 Clic", text: "Prueba roles de Cliente, Vendedor o Administrador desde el login." },
       { title: "Cupones Activos", text: "Usa ARTESANO10 (10% OFF) o BIENVENIDO15 (15% OFF) en tu carrito." },
@@ -117,6 +117,8 @@ const $ = (id) => document.getElementById(id);
 
 const rig = new CharacterRig($("rigContainer"));
 
+const STORE_LIVE_URL = "https://cesarp-prado.github.io/Artesanal-Marketplace/";
+
 const appState = {
   started: false,
   muted: false,
@@ -124,8 +126,16 @@ const appState = {
   currentIdx: 0,
   isPlaying: false,
   inReaction: false,
+  presentationFinished: false,
+  silencedUntilRestart: false,
+  awaitingLongReturnChoice: false,
   hasTriggeredMouseJoke: false,
   hasTriggeredLeaveJoke: false,
+  movedMouseSignificantly: false,
+  interruptedDuringRun: false,
+  mouseTravelPx: 0,
+  mouseStartedTrackingAt: 0,
+  leftAtMs: 0,
   awayTimer15s: null,
   dramaTimers: [],
   audio: new Audio(),
@@ -228,7 +238,10 @@ function setSpeakingUI(speaking) {
   $("btnPlayPause").textContent = speaking ? "⏸ Pausar" : "▶ Reproducir";
 }
 
-function playAudioFile(src, subtitle) {
+function playAudioFile(src, subtitle, allowWhenSilenced = false) {
+  if (appState.silencedUntilRestart && !allowWhenSilenced) {
+    return Promise.resolve();
+  }
   return new Promise((resolve) => {
     if (appState.audioCtx?.state === "suspended") {
       appState.audioCtx.resume().catch(() => {});
@@ -250,6 +263,17 @@ function playAudioFile(src, subtitle) {
   });
 }
 
+function setControlsLocked(locked) {
+  ["btnPrevStep", "btnPlayPause", "btnNextStep", "btnMuteToggle", "btnTestMouseReact", "btnTestDramaReact", "btnTestLongReturn", "btnTestPatientThanks"]
+    .forEach((id) => {
+      const el = $(id);
+      if (el) el.disabled = locked;
+    });
+  $("chapterPills").querySelectorAll("button").forEach((btn) => {
+    btn.disabled = locked;
+  });
+}
+
 // ---------- RENDER DE CAPITULOS ----------
 function renderPills() {
   $("chapterPills").innerHTML = CHAPTERS.map((c, idx) => `
@@ -259,8 +283,11 @@ function renderPills() {
   `).join("");
 
   $("chapterPills").querySelectorAll("[data-chap]").forEach((btn) => {
+    btn.disabled = appState.silencedUntilRestart;
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (appState.silencedUntilRestart || appState.awaitingLongReturnChoice) return;
+      appState.presentationFinished = false;
       playChapter(Number(btn.dataset.chap));
     });
   });
@@ -285,7 +312,22 @@ function renderSlide(idx, showAllImmediately = false) {
   renderPills();
 }
 
+async function runPatientViewerReward() {
+  appState.inReaction = true;
+  setPose("pointing", "🌟 ¡Espectador ejemplar!", "happy");
+  setKineticCallout("¡GRACIAS POR TU ATENCIÓN!");
+  await playAudioFile(
+    "audio/react_patient_thanks.wav",
+    "“¡Oye, en serio muchas gracias! Te quedaste súper atento viendo toda la presentación sin interrumpirme ni una sola vez. Eres el mejor espectador que me ha tocado hoy. ¡Disfruta la tienda!”"
+  );
+  appState.inReaction = false;
+  if (!appState.silencedUntilRestart) {
+    setPose("idle", "✓ Guía completada · ¡Gracias!", "happy");
+  }
+}
+
 async function playChapter(idx) {
+  if (appState.silencedUntilRestart || appState.awaitingLongReturnChoice) return;
   if (idx < 0 || idx >= CHAPTERS.length) return;
   appState.currentIdx = idx;
   appState.isPlaying = true;
@@ -303,32 +345,47 @@ async function playChapter(idx) {
     el.classList.remove("active-beat");
   });
 
-  if (appState.isPlaying && !appState.inReaction && appState.currentIdx === idx) {
+  if (appState.isPlaying && !appState.inReaction && !appState.silencedUntilRestart && appState.currentIdx === idx) {
     if (idx < CHAPTERS.length - 1) {
-      await new Promise((r) => setTimeout(r, 600));
-      if (appState.isPlaying && !appState.inReaction) {
+      await new Promise((r) => setTimeout(r, 450));
+      if (appState.isPlaying && !appState.inReaction && !appState.silencedUntilRestart) {
         playChapter(idx + 1);
       }
     } else {
       appState.isPlaying = false;
-      setPose("pointing", "✓ Guía completada");
+      // Al llegar al final, desactiva por completo los guiños de interrupción
+      appState.presentationFinished = true;
+      const wasPatient =
+        !appState.movedMouseSignificantly &&
+        !appState.interruptedDuringRun &&
+        !appState.hasTriggeredMouseJoke &&
+        !appState.hasTriggeredLeaveJoke;
+      if (wasPatient) {
+        await runPatientViewerReward();
+      } else {
+        setPose("pointing", "✓ Guía completada");
+        setKineticCallout("¡LISTO PARA EXPLORAR!");
+      }
     }
   }
 }
 
 // ---------- REACCIONES HUMORISTICAS Y DRAMATICAS ----------
 async function triggerMouseInterruption() {
-  if (!appState.started || appState.inReaction) return;
+  if (!appState.started || appState.inReaction || appState.presentationFinished || appState.silencedUntilRestart) return;
   appState.hasTriggeredMouseJoke = true;
+  appState.interruptedDuringRun = true;
   appState.inReaction = true;
   appState.isPlaying = false;
 
   setPose("calm_down", "✋ ¡Oye, tranquilo!", "react");
   setKineticCallout("¡OYE, TRANQUILO VIEJO!");
-  await playAudioFile("audio/react_mouse.mp3", "“¡Oye, tranquilo viejo! Estoy tratando de explicar...”");
+  await playAudioFile("audio/react_mouse.wav", "“¡Oye, tranquilo viejo! Estoy tratando de explicar...”");
 
   appState.inReaction = false;
-  playChapter(appState.currentIdx);
+  if (!appState.silencedUntilRestart && !appState.awaitingLongReturnChoice) {
+    playChapter(appState.currentIdx);
+  }
 }
 
 function clearDramaTimers() {
@@ -338,7 +395,7 @@ function clearDramaTimers() {
 }
 
 async function runReturnDramaSequence() {
-  if (appState.inReaction) return;
+  if (appState.inReaction || appState.presentationFinished || appState.silencedUntilRestart) return;
   appState.inReaction = true;
   appState.isPlaying = false;
   clearDramaTimers();
@@ -347,45 +404,138 @@ async function runReturnDramaSequence() {
   setKineticCallout("¿SOLO ME VAS A CERRAR?");
 
   const cryTimer = setTimeout(() => {
-    if (appState.inReaction) {
+    if (appState.inReaction && !appState.silencedUntilRestart) {
       setPose("crying", "😭 Drama total...", "drama");
       setKineticCallout("COMO TODOS... 😭");
     }
-  }, 2600);
+  }, 2400);
   appState.dramaTimers.push(cryTimer);
 
   await playAudioFile(
-    "audio/react_return_drama.mp3",
+    "audio/react_return_drama.wav",
     "“Ah... ¿sí volviste para que me pueda presentar?... ¿o solo me vas a cerrar como todos?...”"
   );
 
-  await new Promise((r) => setTimeout(r, 650));
+  await new Promise((r) => setTimeout(r, 500));
+  if (appState.silencedUntilRestart) return;
   setPose("pointing", "😌 Retomando compostura");
   setKineticCallout("CONTINUEMOS");
   await playAudioFile(
-    "audio/react_composure.mp3",
-    "“Qué bueno que no te fuiste, me alegra. Continuemos.”"
+    "audio/react_composure.wav",
+    "“Qué bueno que no te fuiste, me alegra. ¡Continuemos!”"
   );
 
   appState.inReaction = false;
-  playChapter(appState.currentIdx);
+  if (!appState.silencedUntilRestart && !appState.awaitingLongReturnChoice) {
+    playChapter(appState.currentIdx);
+  }
+}
+
+async function runLongReturnSequence() {
+  if (appState.inReaction || appState.presentationFinished || appState.silencedUntilRestart) return;
+  appState.inReaction = true;
+  appState.isPlaying = false;
+  appState.awaitingLongReturnChoice = true;
+  clearDramaTimers();
+
+  setPose("lord_pride", "⏳ ¡Al fin volviste!", "react");
+  setKineticCallout("¿SEGUIMOS O VAMOS A LA WEB?");
+  $("longReturnPanel").classList.remove("hidden");
+
+  await playAudioFile(
+    "audio/react_long_return.wav",
+    "“¡Vaya! Pensé que ya no volverías... ¿Te gustaría que te siga explicando o prefieres ir directo a la web?”"
+  );
+
+  if (appState.awaitingLongReturnChoice && !appState.silencedUntilRestart) {
+    setPose("idle", "⏳ Esperando tu elección", "react");
+  }
+}
+
+async function handleLongReturnContinue() {
+  if (!appState.awaitingLongReturnChoice || appState.silencedUntilRestart) return;
+  $("longReturnPanel").classList.add("hidden");
+  appState.awaitingLongReturnChoice = false;
+  setPose("pointing", "▶ Retomando presentación");
+  setKineticCallout("¡SIGAMOS ENTONCES!");
+  await playAudioFile(
+    "audio/react_continue.wav",
+    "“¡Perfecto! Sigamos entonces. Como te decía...”"
+  );
+  appState.inReaction = false;
+  if (!appState.silencedUntilRestart) {
+    playChapter(appState.currentIdx);
+  }
+}
+
+async function handleLongReturnVisitWeb() {
+  $("longReturnPanel").classList.add("hidden");
+  appState.awaitingLongReturnChoice = false;
+  appState.silencedUntilRestart = true;
+  appState.presentationFinished = true;
+  appState.isPlaying = false;
+  appState.inReaction = false;
+  clearDramaTimers();
+
+  $("floating3dWindow").classList.add("highlighted");
+  $("restartPanel").classList.remove("hidden");
+  setControlsLocked(true);
+  setPose("pointing", "🔇 Hasta luego (silenciado)");
+  setKineticCallout("¡HASTA LUEGO!");
+
+  window.open(STORE_LIVE_URL, "_blank", "noopener");
+  await playAudioFile(
+    "audio/react_goodbye.wav",
+    "“¡Excelente, disfruta mucho la tienda! Hasta luego...”",
+    true
+  );
+}
+
+function restartPresentation() {
+  clearDramaTimers();
+  appState.audio.pause();
+  appState.silencedUntilRestart = false;
+  appState.presentationFinished = false;
+  appState.isPlaying = false;
+  appState.inReaction = false;
+  appState.awaitingLongReturnChoice = false;
+  appState.hasTriggeredMouseJoke = false;
+  appState.hasTriggeredLeaveJoke = false;
+  appState.movedMouseSignificantly = false;
+  appState.interruptedDuringRun = false;
+  appState.mouseTravelPx = 0;
+  appState.mouseStartedTrackingAt = performance.now();
+  appState.lastMouse = { x: 0, y: 0, t: 0, burst: 0 };
+
+  $("longReturnPanel").classList.add("hidden");
+  $("restartPanel").classList.add("hidden");
+  setControlsLocked(false);
+  playChapter(0);
 }
 
 function setupBehaviorListeners() {
   window.addEventListener("mousemove", (e) => {
-    if (!appState.started || appState.hasTriggeredMouseJoke || appState.inReaction || !appState.isPlaying) return;
+    if (!appState.started || appState.presentationFinished || appState.silencedUntilRestart) return;
     const now = performance.now();
     const dt = now - appState.lastMouse.t;
-    if (appState.lastMouse.t > 0 && dt > 0 && dt < 180) {
+    if (appState.lastMouse.t > 0 && dt > 0) {
       const dist = Math.hypot(e.clientX - appState.lastMouse.x, e.clientY - appState.lastMouse.y);
-      const speed = dist / dt;
-      if (speed > 3.2) {
-        appState.lastMouse.burst += 1;
-        if (appState.lastMouse.burst >= 3) {
-          triggerMouseInterruption();
+      if (now - appState.mouseStartedTrackingAt > 900) {
+        appState.mouseTravelPx += dist;
+        if (appState.mouseTravelPx > 45) {
+          appState.movedMouseSignificantly = true;
         }
-      } else {
-        appState.lastMouse.burst = Math.max(0, appState.lastMouse.burst - 1);
+      }
+      if (!appState.hasTriggeredMouseJoke && !appState.inReaction && appState.isPlaying && dt < 180) {
+        const speed = dist / dt;
+        if (speed > 3.2) {
+          appState.lastMouse.burst += 1;
+          if (appState.lastMouse.burst >= 3) {
+            triggerMouseInterruption();
+          }
+        } else {
+          appState.lastMouse.burst = Math.max(0, appState.lastMouse.burst - 1);
+        }
       }
     }
     appState.lastMouse.x = e.clientX;
@@ -395,30 +545,45 @@ function setupBehaviorListeners() {
 
   $("characterStage").addEventListener("click", (e) => {
     if (e.target.closest("button, summary, details")) return;
-    if (appState.started && !appState.hasTriggeredMouseJoke && appState.isPlaying) {
+    if (
+      appState.started &&
+      !appState.hasTriggeredMouseJoke &&
+      appState.isPlaying &&
+      !appState.presentationFinished &&
+      !appState.silencedUntilRestart
+    ) {
       triggerMouseInterruption();
     }
   });
 
   document.addEventListener("visibilitychange", () => {
-    if (!appState.started) return;
+    if (
+      !appState.started ||
+      appState.presentationFinished ||
+      appState.silencedUntilRestart ||
+      appState.awaitingLongReturnChoice
+    ) {
+      return;
+    }
 
     if (document.hidden) {
       if (!appState.hasTriggeredLeaveJoke) {
         appState.hasTriggeredLeaveJoke = true;
+        appState.interruptedDuringRun = true;
+        appState.leftAtMs = Date.now();
         appState.isPlaying = false;
         appState.audio.pause();
         setSpeakingUI(false);
 
         playAudioFile(
-          "audio/react_leave_fast.mp3",
-          "“Oye... ni siquiera me dejaste presentarme, qué grosero.”"
+          "audio/react_leave_fast.wav",
+          "“Oye... ¡ni siquiera me dejaste presentarme, qué grosero!”"
         );
 
         clearTimeout(appState.awayTimer15s);
         appState.awayTimer15s = setTimeout(() => {
-          if (document.hidden) {
-            playAudioFile("audio/react_still_away.mp3", "“Hey... ¡sigo aquí!”");
+          if (document.hidden && !appState.silencedUntilRestart && !appState.presentationFinished) {
+            playAudioFile("audio/react_still_away.wav", "“¡Hey... sigo aquí eh!”");
           }
         }, 15000);
       }
@@ -426,20 +591,46 @@ function setupBehaviorListeners() {
       clearTimeout(appState.awayTimer15s);
       if (appState.hasTriggeredLeaveJoke && !appState.inReaction) {
         appState.hasTriggeredLeaveJoke = false;
-        runReturnDramaSequence();
+        const awayElapsedMs = Date.now() - appState.leftAtMs;
+        if (awayElapsedMs >= 25000) {
+          runLongReturnSequence();
+        } else {
+          runReturnDramaSequence();
+        }
       }
     }
   });
 
+  $("btnContinueFromLong").addEventListener("click", handleLongReturnContinue);
+  $("btnGoToWebFromLong").addEventListener("click", handleLongReturnVisitWeb);
+  $("btnRestartPresentation").addEventListener("click", restartPresentation);
+
   $("btnTestMouseReact").addEventListener("click", () => {
+    if (appState.silencedUntilRestart) return;
+    appState.presentationFinished = false;
     appState.hasTriggeredMouseJoke = false;
     triggerMouseInterruption();
   });
 
   $("btnTestDramaReact").addEventListener("click", async () => {
+    if (appState.silencedUntilRestart) return;
+    appState.presentationFinished = false;
     setKineticCallout("¡QUÉ GROSERO!");
-    await playAudioFile("audio/react_leave_fast.mp3", "“Oye... ni siquiera me dejaste presentarme, qué grosero.”");
+    await playAudioFile("audio/react_leave_fast.wav", "“Oye... ¡ni siquiera me dejaste presentarme, qué grosero!”");
     await runReturnDramaSequence();
+  });
+
+  $("btnTestLongReturn").addEventListener("click", () => {
+    if (appState.silencedUntilRestart) return;
+    appState.presentationFinished = false;
+    runLongReturnSequence();
+  });
+
+  $("btnTestPatientThanks").addEventListener("click", () => {
+    if (appState.silencedUntilRestart) return;
+    appState.isPlaying = false;
+    appState.presentationFinished = true;
+    runPatientViewerReward();
   });
 }
 
@@ -517,14 +708,17 @@ async function initThreeBackground() {
 $("btnStartExperience").addEventListener("click", () => {
   initAudioAnalyser();
   appState.started = true;
+  appState.mouseStartedTrackingAt = performance.now();
   $("welcomeOverlay").classList.add("hidden");
   playChapter(0);
 });
 
 $("btnPlayPause").addEventListener("click", () => {
+  if (appState.silencedUntilRestart || appState.awaitingLongReturnChoice) return;
   initAudioAnalyser();
   if (!appState.started) {
     appState.started = true;
+    appState.mouseStartedTrackingAt = performance.now();
     $("welcomeOverlay").classList.add("hidden");
     playChapter(appState.currentIdx);
     return;
@@ -545,10 +739,14 @@ $("btnPlayPause").addEventListener("click", () => {
 });
 
 $("btnPrevStep").addEventListener("click", () => {
+  if (appState.silencedUntilRestart || appState.awaitingLongReturnChoice) return;
+  appState.presentationFinished = false;
   if (appState.currentIdx > 0) playChapter(appState.currentIdx - 1);
 });
 
 $("btnNextStep").addEventListener("click", () => {
+  if (appState.silencedUntilRestart || appState.awaitingLongReturnChoice) return;
+  appState.presentationFinished = false;
   if (appState.currentIdx < CHAPTERS.length - 1) playChapter(appState.currentIdx + 1);
 });
 

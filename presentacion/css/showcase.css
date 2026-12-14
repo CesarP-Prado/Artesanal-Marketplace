@@ -224,6 +224,7 @@ body {
 }
 .character-badge.react { background: var(--amber-soft); color: #92400e; }
 .character-badge.drama { background: #fee2e2; color: #991b1b; }
+.character-badge.happy { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
 
 /* Tipografía cinética estilo Video 1 */
 .kinetic-callout {
@@ -336,6 +337,49 @@ body {
   background: var(--blue);
   color: #fff;
   border-color: var(--blue);
+}
+.ctrl-btn.amber {
+  background: var(--amber);
+  color: #111827;
+  border-color: var(--amber);
+}
+.ctrl-btn:disabled,
+.chapter-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.long-return-panel,
+.restart-panel {
+  margin-top: 12px;
+  background: #f0f9ff;
+  border: 1.5px solid #bae6fd;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.restart-panel {
+  background: #fffbeb;
+  border-color: #fde68a;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.long-return-title,
+.restart-panel p {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.restart-panel p {
+  margin: 0;
+  font-weight: 600;
+  color: #92400e;
+}
+.long-return-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 .demo-reactions {

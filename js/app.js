@@ -1188,7 +1188,36 @@ function bindEvents() {
 
   $("btnConfigApi").addEventListener("click", () => {
     updateModeUI();
+    $("apiPingStatus").className = "api-ping-status hidden";
+    $("apiPingStatus").textContent = "";
     toggleModal("apiModal", true);
+  });
+
+  $("btnTestApiPing").addEventListener("click", async () => {
+    const rawUrl = $("apiBaseInput").value.trim().replace(/\/+$/, "");
+    const statusEl = $("apiPingStatus");
+    if (!rawUrl) {
+      statusEl.className = "api-ping-status err";
+      statusEl.textContent = "Ingresa una URL base válida (ej. http://localhost:5161).";
+      return;
+    }
+    statusEl.className = "api-ping-status";
+    statusEl.textContent = `Probando conexión con ${rawUrl}/api/categorias...`;
+
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3500);
+    try {
+      const res = await fetch(`${rawUrl}/api/categorias`, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      $("chkDemoMode").checked = false;
+      statusEl.className = "api-ping-status ok";
+      statusEl.textContent = "✅ Backend detectado en vivo (HTTP 200). Modo Demo desmarcado; haz clic en «Aplicar configuración».";
+    } catch {
+      clearTimeout(timer);
+      statusEl.className = "api-ping-status err";
+      statusEl.textContent = "⚠️ No se pudo conectar al backend local. Verifica que SQL Server y `dotnet run` estén activos en esa URL, o mantén el Modo Demo.";
+    }
   });
 
   $("btnSaveApiSettings").addEventListener("click", () => {

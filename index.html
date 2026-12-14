@@ -318,20 +318,47 @@
 
   <!-- Modal: Configurar URL de API -->
   <div class="modal-backdrop hidden" id="apiModal">
-    <div class="modal-card">
+    <div class="modal-card modal-wide">
       <div class="modal-head">
         <h3>Conexión Backend / Modo Demo</h3>
         <button class="icon-close" data-close="apiModal">&times;</button>
       </div>
       <div class="form-stack">
-        <p class="muted-text">Cuando el backend ASP.NET Core esté activo en tu equipo o servidor, desactiva el Modo Demo para consumir SQL Server en vivo.</p>
-        <label>URL Base de la API REST
-          <input type="url" id="apiBaseInput" value="http://localhost:5161" />
-        </label>
+        <p class="muted-text">
+          Conecta esta web (incluso desde <strong>GitHub Pages <code>.io</code></strong>) con tu backend
+          <strong>ASP.NET Core</strong> corriendo en tu equipo, o usa el <strong>Modo Demo</strong> sin servidor.
+        </p>
+
+        <div class="grid-2 api-input-row">
+          <label>URL Base de la API REST
+            <input type="url" id="apiBaseInput" value="http://localhost:5161" />
+          </label>
+          <div class="api-ping-wrap">
+            <button type="button" class="btn btn-outline full-width" id="btnTestApiPing">⚡ Probar conexión</button>
+          </div>
+        </div>
+
+        <p id="apiPingStatus" class="api-ping-status hidden"></p>
+
         <label class="checkbox-inline">
           <input type="checkbox" id="chkDemoMode" />
-          Usar Modo Demo local (ideal para GitHub Pages sin servidor)
+          Usar Modo Demo local (ideal para GitHub Pages sin servidor encendido)
         </label>
+
+        <div class="api-guide-box">
+          <strong>📘 ¿Cómo usar esta página (.io) con tu Backend local?</strong>
+          <ol>
+            <li>En el repo <strong>Backend</strong>, inicia SQL Server (<code>docker compose up -d</code>) y ejecuta los scripts de <code>DatabaseScripts/</code>.</li>
+            <li>Arranca la API con <code>dotnet run</code> (quedará activa en <code>http://localhost:5161</code>).</li>
+            <li>Desmarca <em>"Usar Modo Demo local"</em> arriba, pulsa <strong>⚡ Probar conexión</strong> y luego <strong>Aplicar configuración</strong>.</li>
+          </ol>
+          <p class="api-guide-note">
+            💡 <strong>Tip:</strong> Chrome y Edge permiten llamadas desde <code>https://*.github.io</code> hacia <code>http://localhost:5161</code> en el mismo equipo.
+            También puedes abrir <a href="http://localhost:5161/swagger" target="_blank" rel="noopener">Swagger local</a> o ver la guía completa en
+            <a href="https://github.com/CesarP-Prado/Artesanal-Marketplace-Backend" target="_blank" rel="noopener">Repo Backend ↗</a>.
+          </p>
+        </div>
+
         <button type="button" class="btn btn-primary full-width" id="btnSaveApiSettings">Aplicar configuración</button>
       </div>
     </div>

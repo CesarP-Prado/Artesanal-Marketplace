@@ -96,7 +96,7 @@ export class CharacterRig {
 
   _renderSvg() {
     this.container.innerHTML = `
-      <svg viewBox="0 0 360 440" width="100%" height="100%" aria-label="Guía 3D articulado de Mercado Artesanal">
+      <svg viewBox="-15 0 390 432" preserveAspectRatio="xMidYMid meet" width="100%" height="100%" aria-label="Guía 3D articulado de Mercado Artesanal">
         <defs>
           <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#f5c7a3"/>
